@@ -1,0 +1,19 @@
+[package]
+name = "connectx-engine"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "connectx_engine"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# abi3-py310: build a single stable-ABI wheel that imports on CPython 3.10+
+# (Kaggle's ConnectX container runs 3.11; local dev is 3.12).
+pyo3 = { version = "0.22", features = ["abi3-py310"] }
+numpy = { version = "0.22" }
+rand = "0.8"
+rand_distr = "0.4"
+
+[features]
+extension-module = ["pyo3/extension-module"]
